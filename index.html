@@ -118,22 +118,66 @@ usenix security, icdcs, aaai">
         </div>
 
         <h3 class="top-ruler">Selected Publications</h3>
-        <ul>
-            <li class="paper-item">
+        <div id="publication-filters" class="mb-3" hidden>
+            <div class="publication-filter-row mb-2" role="group" aria-labelledby="publication-topics-heading">
+                <h4 id="publication-topics-heading" class="publication-filter-heading">Topics</h4>
+                <div class="d-flex flex-wrap gap-1">
+                    <button class="publication-label rounded-pill" type="button" data-topic="ppml" aria-pressed="false">
+                        Privacy-preserving machine learning
+                    </button>
+                    <button class="publication-label rounded-pill" type="button" data-topic="zero-knowledge" aria-pressed="false">
+                        Zero-knowledge
+                    </button>
+                    <button class="publication-label rounded-pill" type="button" data-topic="verifiable-ai" aria-pressed="false">
+                        Verifiable AI
+                    </button>
+                    <button class="publication-label rounded-pill" type="button" data-topic="blockchains" aria-pressed="false">
+                        Blockchain
+                    </button>
+                    <button class="publication-label rounded-pill" type="button" data-topic="secure-computation" aria-pressed="false">
+                        Secure computation
+                    </button>
+                    <button class="publication-label rounded-pill" type="button" data-topic="post-quantum-crypto" aria-pressed="false">
+                        Post-quantum crypto
+                    </button>
+                </div>
+            </div>
+            <div class="publication-filter-row" role="group" aria-labelledby="publication-conferences-heading">
+                <h4 id="publication-conferences-heading" class="publication-filter-heading">Conferences</h4>
+                <div class="d-flex flex-wrap gap-1">
+                    <button class="publication-label rounded-pill" type="button" data-conference="CCS" aria-pressed="false">CCS</button>
+                    <button class="publication-label rounded-pill" type="button" data-conference="S&amp;P" aria-pressed="false">S&amp;P</button>
+                    <button class="publication-label rounded-pill" type="button" data-conference="USENIX Security" aria-pressed="false">USENIX Sec</button>
+                    <button class="publication-label rounded-pill" type="button" data-conference="EUROCRYPT" aria-pressed="false">Eurocrypt</button>
+                    <button class="publication-label rounded-pill" type="button" data-conference="AAAI" aria-pressed="false">AAAI</button>
+                    <div class="publication-conference">
+                        <button class="publication-label rounded-pill" type="button" data-conference="other-cybersecurity-crypto"
+                            aria-pressed="false" aria-describedby="other-cybersecurity-crypto-venues">Other cybersecurity/crypto</button>
+                        <div id="other-cybersecurity-crypto-venues" class="publication-venues bg-white border rounded shadow-sm px-3 py-2 small" role="tooltip"></div>
+                    </div>
+                </div>
+            </div>
+            <p id="publication-status" class="visually-hidden mt-2 mb-0" role="status"></p>
+        </div>
+        <ul id="selected-publications">
+            <li class="paper-item" data-venue="CCS" data-topics="zero-knowledge verifiable-ai">
                 <div class="paper">
                     <a class="title">
                         <span class="venue-prefix">[CCS'26]</span> Azkaban: Zero-Knowledge Abstract Analysis for Neural Networks
+                        <span class="text-black">(<span aria-hidden="true">🏆</span> Distinguished Paper Award)</span>
                     </a>
                     <p class="author">
                         Sankha Das, <b>Lucien K. L. Ng</b>, Yibin Yang, Vladimir Kolesnikov, Teodora Baluta
                     </p>
-                    <a type="button" class="btn btn-outline-primary" href="https://eprint.iacr.org/2026/1967">Full
-                        Version</a>
-                    <a type="button" class="btn btn-outline-primary" href="https://github.com/sankha555/azkaban">Code</a>
+                    <div class="paper-actions d-flex flex-wrap align-items-center gap-1 mt-1">
+                        <a type="button" class="btn btn-outline-primary" href="https://eprint.iacr.org/2026/1967">Full
+                            Version</a>
+                        <a type="button" class="btn btn-outline-primary" href="https://github.com/sankha555/azkaban">Code</a>
+                    </div>
                 </div>
             </li>
 
-            <li class="paper-item">
+            <li class="paper-item" data-venue="CCS" data-topics="zero-knowledge secure-computation">
                 <div class="paper">
                     <a class="title">
                         <span class="venue-prefix">[CCS'26]</span> LogVOLE: Succinct and Efficient Chosen-Input VOLE for ZK and Beyond
@@ -141,11 +185,13 @@ usenix security, icdcs, aaai">
                     <p class="author">
                         <b>Lucien K. L. Ng</b>, Peter Rindal, Akash Shah
                     </p>
-                    <a type="button" class="btn btn-outline-primary" href="https://eprint.iacr.org/2026/925">Full
-                        Version</a>
-                    <a type="button" class="btn btn-outline-primary" href="./files/logvole-slide.pdf">Slides</a>
-                    <a type="button" class="btn btn-outline-primary" href="https://github.com/osu-crypto/libOTe">Code</a>
-                    <a type="button" class="btn btn-outline-primary" onclick="toggleTldr('tldr-logvole')">TL;DR</a>
+                    <div class="paper-actions d-flex flex-wrap align-items-center gap-1 mt-1">
+                        <a type="button" class="btn btn-outline-primary" href="https://eprint.iacr.org/2026/925">Full
+                            Version</a>
+                        <a type="button" class="btn btn-outline-primary" href="./files/logvole-slide.pdf">Slides</a>
+                        <a type="button" class="btn btn-outline-primary" href="https://github.com/osu-crypto/libOTe">Code</a>
+                        <a type="button" class="btn btn-outline-primary" onclick="toggleTldr('tldr-logvole')">TL;DR</a>
+                    </div>
                     <div id="tldr-logvole" class="tldr-box tldr-hidden">
                         <div class="tldr-content">
                             <strong>Problem:</strong> Can two parties generate additive shares of
@@ -166,7 +212,7 @@ usenix security, icdcs, aaai">
                 </div>
             </li>
 
-            <li class="paper-item">
+            <li class="paper-item" data-venue="S&amp;P" data-topics="secure-computation">
                 <div class="paper">
                     <a class="title">
                         <span class="venue-prefix" data-acceptance-rate="Acceptance rate: 13%" tabindex="0">[S&amp;P'26]</span> Sort, Sweep, Mirror: Batch Private Interval Lookup with Logarithmic Cost
@@ -175,9 +221,11 @@ usenix security, icdcs, aaai">
                         Andes Y. L. Kei, <b>Lucien K. L. Ng</b>, Jack P. K. Ma, Sherman S. M. Chow
                     </p>
                     <!-- <p class="acceptance-rate">Acceptance rate: 13%</p> -->
-                    <a type="button" class="btn btn-outline-primary"
-                        href="https://www.computer.org/csdl/proceedings-article/sp/2026/606500c105/2bojwE2mjUQ">Paper</a>
-                    <a type="button" class="btn btn-outline-primary" onclick="toggleTldr('tldr-1')">TL;DR</a>
+                    <div class="paper-actions d-flex flex-wrap align-items-center gap-1 mt-1">
+                        <a type="button" class="btn btn-outline-primary"
+                            href="https://www.computer.org/csdl/proceedings-article/sp/2026/606500c105/2bojwE2mjUQ">Paper</a>
+                        <a type="button" class="btn btn-outline-primary" onclick="toggleTldr('tldr-1')">TL;DR</a>
+                    </div>
                     <div id="tldr-1" class="tldr-box tldr-hidden">
                         <div class="tldr-content">
                             <strong>Problem:</strong> Can we improve the efficiency of lookup table gates in multi-party computation?
@@ -189,7 +237,7 @@ usenix security, icdcs, aaai">
                 </div>
             </li>
 
-            <li class="paper-item">
+            <li class="paper-item" data-venue="CCS" data-topics="zero-knowledge blockchains">
                 <div class="paper">
                     <a class="title">
                         <span class="venue-prefix">[CCS'25]</span> Lite-PoT: Practical Powers-of-Tau Setup Ceremony
@@ -198,11 +246,13 @@ usenix security, icdcs, aaai">
                         <b>Lucien K. L. Ng</b>, Pedro Moreno-Sanchez, Mohsen Minaei, Panagiotis Chatzigiannis, Adithya
                         Bhat, Duc V. Le
                     </p>
-                    <a type="button" class="btn btn-outline-primary" href="https://arxiv.org/abs/2503.04549">Full
-                        Version</a>
-                    <a type="button" class="btn btn-outline-primary" href="./files/pot-slides.pdf">Slides</a>
-                    <a type="button" class="btn btn-outline-primary" href="https://levduc.github.io/pot/">Visualization*</a>
-                    <a type="button" class="btn btn-outline-primary" onclick="toggleTldr('tldr-pot')">TL;DR</a>
+                    <div class="paper-actions d-flex flex-wrap align-items-center gap-1 mt-1">
+                        <a type="button" class="btn btn-outline-primary" href="https://arxiv.org/abs/2503.04549">Full
+                            Version</a>
+                        <a type="button" class="btn btn-outline-primary" href="./files/pot-slides.pdf">Slides</a>
+                        <a type="button" class="btn btn-outline-primary" href="https://levduc.github.io/pot/">Visualization*</a>
+                        <a type="button" class="btn btn-outline-primary" onclick="toggleTldr('tldr-pot')">TL;DR</a>
+                    </div>
                     <p class="note">*Thanks to Duc V. Le</p>
                     <div id="tldr-pot" class="tldr-box tldr-hidden">
                         <div class="tldr-content">
@@ -227,7 +277,7 @@ usenix security, icdcs, aaai">
                 </div>
             </li>
 
-            <li class="paper-item">
+            <li class="paper-item" data-venue="CCS" data-topics="secure-computation">
                 <div class="paper">
                     <a class="title">
                         <span class="venue-prefix">[CCS'25]</span> Toss: Garbled PIR from Table-Only Stacking
@@ -235,10 +285,12 @@ usenix security, icdcs, aaai">
                     <p class="author">
                         <b>Lucien K. L. Ng</b>, Vladimir Kolesnikov
                     </p>
-                    <a type="button" class="btn btn-outline-primary" href="https://eprint.iacr.org/2025/1685">Full
-                        Version</a>
-                    <a type="button" class="btn btn-outline-primary" href="./files/toss-slides.pdf">Slides</a>
-                    <a type="button" class="btn btn-outline-primary" onclick="toggleTldr('tldr-toss')">TL;DR</a>
+                    <div class="paper-actions d-flex flex-wrap align-items-center gap-1 mt-1">
+                        <a type="button" class="btn btn-outline-primary" href="https://eprint.iacr.org/2025/1685">Full
+                            Version</a>
+                        <a type="button" class="btn btn-outline-primary" href="./files/toss-slides.pdf">Slides</a>
+                        <a type="button" class="btn btn-outline-primary" onclick="toggleTldr('tldr-toss')">TL;DR</a>
+                    </div>
                     <div id="tldr-toss" class="tldr-box tldr-hidden">
                         <div class="tldr-content">
                             <strong>Problem:</strong> Garbled private information retrieval (GPIR) lets two parties retrieve an entry
@@ -262,7 +314,7 @@ usenix security, icdcs, aaai">
                 </div>
             </li>
 
-            <li class="paper-item">
+            <li class="paper-item" data-venue="PQCrypto" data-conference-group="other-cybersecurity-crypto" data-topics="post-quantum-crypto">
                 <div class="paper">
                     <a class="title">
                         <span class="venue-prefix">[PQCrypto'25]</span> Batch anonymous MAC tokens from lattices
@@ -271,12 +323,14 @@ usenix security, icdcs, aaai">
                         Yingfei Yan, Sherman S. M. Chow, <b>Lucien K. L. Ng</b>, Harry W. H. Wong, Yongjun Zhao, Baocang
                         Wang
                     </p>
-                    <a type="button" class="btn btn-outline-primary"
-                        href="https://link.springer.com/chapter/10.1007/978-3-031-86599-2_12">Paper</a>
+                    <div class="paper-actions d-flex flex-wrap align-items-center gap-1 mt-1">
+                        <a type="button" class="btn btn-outline-primary"
+                            href="https://link.springer.com/chapter/10.1007/978-3-031-86599-2_12">Paper</a>
+                    </div>
                 </div>
             </li>
 
-            <li class="paper-item">
+            <li class="paper-item" data-venue="ESORICS" data-conference-group="other-cybersecurity-crypto" data-topics="blockchains">
                 <div class="paper">
                     <a class="title">
                         <span class="venue-prefix">[ESORICS'24]</span> A Plug-and-Play Long-Range Defense System for Proof-of-Stake Blockchains
@@ -285,103 +339,110 @@ usenix security, icdcs, aaai">
                         <b>Lucien K. L. Ng</b>, Panagiotis Chatzigiannis, Duc V. Le, Mohsen Minaei, Ranjit Kumaresan,
                         Mahdi Zamani
                     </p>
-                    <a type="button" class="btn btn-outline-primary" href="https://eprint.iacr.org/2024/684">Full
-                        Version</a>
-                    <a type="button" class="btn btn-outline-primary" href="/files/long-range-esorics.pdf">Slides</a>
+                    <div class="paper-actions d-flex flex-wrap align-items-center gap-1 mt-1">
+                        <a type="button" class="btn btn-outline-primary" href="https://eprint.iacr.org/2024/684">Full
+                            Version</a>
+                        <a type="button" class="btn btn-outline-primary" href="/files/long-range-esorics.pdf">Slides</a>
+                    </div>
                 </div>
             </li>
 
-            <li class="paper-item">
+            <li class="paper-item" data-venue="EUROCRYPT" data-topics="secure-computation">
                 <div class="paper">
                     <a class="title">
                         <span class="venue-prefix">[EUROCRYPT'24]</span> Garbled Circuit Lookup Tables with Logarithmic Number of Ciphertexts
                     </a>
                     <p class="author">David Heath, Vladimir Kolesnikov, <b>Lucien K. L. Ng</b> (Lead Author)</p>
                     <p class="note">*Alphabetical Order</p>
-                    <a type="button" class="btn btn-outline-primary" href="https://eprint.iacr.org/2024/369">Full
-                        Version</a>
-                    <a type="button" class="btn btn-outline-primary"
-                        href="https://iacr.org/submit/files/slides/2024/eurocrypt/eurocrypt2024/166/slides.pptx">Slides</a>
+                    <div class="paper-actions d-flex flex-wrap align-items-center gap-1 mt-1">
+                        <a type="button" class="btn btn-outline-primary" href="https://eprint.iacr.org/2024/369">Full
+                            Version</a>
+                        <a type="button" class="btn btn-outline-primary"
+                            href="https://iacr.org/submit/files/slides/2024/eurocrypt/eurocrypt2024/166/slides.pptx">Slides</a>
+                    </div>
                 </div>
             </li>
 
-            <li class="paper-item">
+            <li class="paper-item" data-venue="S&amp;P" data-topics="ppml secure-computation">
                 <div class="paper">
                     <a class="title"
                         href="https://www.computer.org/csdl/proceedings-article/sp/2023/933600a497/1NrbXQqwfXq">
                         <span class="venue-prefix">[S&amp;P'23]</span> SoK: Cryptographic Neural-Network Computation
                     </a>
                     <p class="author"><b>Lucien K. L. Ng</b>, Sherman S. M. Chow</p>
-                    <a type="button" class="btn btn-outline-primary" href="/files/sokcryptonn-slides.pdf">Slides</a>
-                    <a type="button" class="btn btn-outline-primary"
-                        href="https://www.youtube.com/watch?v=51LAxi4tx0c">Video</a>
-                    <a type="button" class="btn btn-outline-primary" href="https://sokcryptonn.github.io/">Full
-                        Version</a>
+                    <div class="paper-actions d-flex flex-wrap align-items-center gap-1 mt-1">
+                        <a type="button" class="btn btn-outline-primary" href="/files/sokcryptonn-slides.pdf">Slides</a>
+                        <a type="button" class="btn btn-outline-primary"
+                            href="https://www.youtube.com/watch?v=51LAxi4tx0c">Video</a>
+                        <a type="button" class="btn btn-outline-primary" href="https://sokcryptonn.github.io/">Full
+                            Version</a>
+                    </div>
                 </div>
             </li>
 
-            <li class="paper-item">
+            <li class="paper-item" data-venue="ICDCS" data-conference-group="other-cybersecurity-crypto" data-topics="blockchains">
                 <div class="paper">
                     <a class="title" href="https://ieeexplore.ieee.org/document/9546456">
                         <span class="venue-prefix" data-acceptance-rate="Acceptance rate: 19.8%" tabindex="0">[ICDCS'21]</span> LDSP: Shopping with Cryptocurrency Privately and Quickly under Leadership
                     </a>
                     <p class="author"><b>Lucien K. L. Ng</b>, Sherman S. M. Chow, Donald P. H. Wong, Anna P. Y. Woo</p>
                     <!-- <p class="acceptance-rate">Acceptance rate: 19.8%</p> -->
-                    <a type="button" class="btn btn-outline-primary" href="/files/ldsp-slides.pdf">Slides</a>
-                    <a type="button" class="btn btn-outline-primary"
-                        href="https://www.youtube.com/watch?v=-HU80cG1SwE">Video</a>
+                    <div class="paper-actions d-flex flex-wrap align-items-center gap-1 mt-1">
+                        <a type="button" class="btn btn-outline-primary" href="/files/ldsp-slides.pdf">Slides</a>
+                        <a type="button" class="btn btn-outline-primary"
+                            href="https://www.youtube.com/watch?v=-HU80cG1SwE">Video</a>
+                    </div>
                 </div>
             </li>
 
-            <li class="paper-item">
+            <li class="paper-item" data-venue="USENIX Security" data-topics="ppml secure-computation">
                 <div class="paper">
                     <a class="title" href="https://www.usenix.org/conference/usenixsecurity21/presentation/ng">
                         <span class="venue-prefix" data-acceptance-rate="Acceptance rate: 18.8%" tabindex="0">[USENIX Sec'21]</span> GForce: GPU-Friendly Oblivious and Rapid Neural Network Inference</a>
                     <p class="author"><b>Lucien K. L. Ng</b>, Sherman S. M. Chow</p>
                     <!-- <p class="acceptance-rate">Acceptance rate: 18.8%</p> -->
-                    <a type="button" class="btn btn-outline-primary"
-                        href="https://www.usenix.org/system/files/sec21-ng.pdf">Paper</a>
-                    <a type="button" class="btn btn-outline-primary" href="/files/gforce-slides.pdf">Slides</a>
-                    <a type="button" class="btn btn-outline-primary"
-                        href="https://www.youtube.com/watch?v=CppQaVtCOBw">Video</a>
-                    <a type="button" class="btn btn-outline-primary"
-                        href="https://github.com/Lucieno/gforce-public">Code</a>
+                    <div class="paper-actions d-flex flex-wrap align-items-center gap-1 mt-1">
+                        <a type="button" class="btn btn-outline-primary"
+                            href="https://www.usenix.org/system/files/sec21-ng.pdf">Paper</a>
+                        <a type="button" class="btn btn-outline-primary" href="/files/gforce-slides.pdf">Slides</a>
+                        <a type="button" class="btn btn-outline-primary"
+                            href="https://www.youtube.com/watch?v=CppQaVtCOBw">Video</a>
+                        <a type="button" class="btn btn-outline-primary"
+                            href="https://github.com/Lucieno/gforce-public">Code</a>
+                    </div>
                 </div>
             </li>
 
-            <li class="paper-item">
+            <li class="paper-item" data-venue="AAAI" data-topics="ppml secure-computation">
                 <div class="paper">
                     <a class="title" href="https://ojs.aaai.org/index.php/AAAI/article/view/17746">
                         <span class="venue-prefix" data-acceptance-rate="Acceptance rate: 21.3% = 1692/7911" tabindex="0">[AAAI'21]</span> Goten: GPU-Outsourcing Trusted Execution of Neural Network Training</a>
                     <p class="author"><b>Lucien K. L. Ng</b>, Sherman S. M. Chow, Anna P. Y. Woo, Donald P. H. Wong,
                         Yongjun Zhao</p>
                     <!-- <p class="acceptance-rate">Acceptance rate: 21.3% = 1692/7911</p> -->
-                    <a type="button" class="btn btn-outline-primary" href="/files/goten.pdf">Paper</a>
-                    <a type="button" class="btn btn-outline-primary" href="/files/goten-slides.pdf">Slides</a>
-                    <a type="button" class="btn btn-outline-primary" href="https://slideslive.com/38951043">Video</a>
-                    <a type="button" class="btn btn-outline-primary" href="https://github.com/goten-team/Goten">Code</a>
-                    <a type="button" class="btn btn-outline-primary"
-                        href="https://lucieno.github.io/files/goten-poster.pdf">Poster</a>
+                    <div class="paper-actions d-flex flex-wrap align-items-center gap-1 mt-1">
+                        <a type="button" class="btn btn-outline-primary" href="/files/goten.pdf">Paper</a>
+                        <a type="button" class="btn btn-outline-primary" href="/files/goten-slides.pdf">Slides</a>
+                        <a type="button" class="btn btn-outline-primary" href="https://slideslive.com/38951043">Video</a>
+                        <a type="button" class="btn btn-outline-primary" href="https://github.com/goten-team/Goten">Code</a>
+                        <a type="button" class="btn btn-outline-primary"
+                            href="https://lucieno.github.io/files/goten-poster.pdf">Poster</a>
+                    </div>
                 </div>
             </li>
         </ul>
 
-        <h3 class="top-ruler">Academic Service</h3>
+        <h3 class="top-ruler">Academic Reviewing Service</h3>
         <ul>
-            <li class="paper-item">
-                <div class="tutor-project">
-                    <p class="title">
-                        Academic Reviewer:
-                    </p>
-                    <ul>
-                        <li class="remark"> 2024: Eurocrypt, Crypto, Usenix Security, NDSS, PETS, TIFS, PKC </li>
-                        <li class="remark"> 2023: Usenix Security, CANS </li>
-                        <li class="remark"> 2022: WWW, Usenix Security </li>
-                        <li class="remark"> 2021: ICDCS, Usenix Security, The Web, AsiaCCS, ICICS </li>
-                        <li class="remark"> 2020: CANS </li>
-                        <li class="remark"> 2019: ESORICS, AfricaCrypt, The Web, ACNS, Crypto, CNS </li>
-                    </ul>
-                </div>
+            <li class="remark"> 2027: FC </li>
+            <li class="remark"> 2026: ASIACRYPT </li>
+            <li class="remark"> 2025: TDSC </li>
+            <li class="remark"> 2024: Eurocrypt, Crypto, Usenix Security, NDSS, PETS, TIFS, PKC </li>
+            <li class="remark"> 2023: Usenix Security, CANS </li>
+            <li class="remark"> 2022: WWW, Usenix Security </li>
+            <li class="remark"> 2021: ICDCS, Usenix Security, The Web, AsiaCCS, ICICS </li>
+            <li class="remark"> 2020: CANS </li>
+            <li class="remark"> 2019: ESORICS, AfricaCrypt, The Web, ACNS, Crypto, CNS </li>
         </ul>
 
         <h3 class="top-ruler">Tutoring on Undergraduate Research Projects</h3>

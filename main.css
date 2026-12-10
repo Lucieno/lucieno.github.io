@@ -12477,8 +12477,19 @@ fieldset:disabled .btn {
   }
 }
 
+html {
+  cursor: default;
+}
+
 a {
   text-decoration: none;
+  cursor: inherit;
+}
+
+a[href],
+a[onclick],
+button:not(:disabled) {
+  cursor: pointer;
 }
 
 .container {
@@ -12604,7 +12615,6 @@ a {
 }
 .paper .title .venue-prefix[data-acceptance-rate] {
   position: relative;
-  cursor: help;
 }
 .paper .title .venue-prefix[data-acceptance-rate]::after {
   position: absolute;
@@ -12676,7 +12686,7 @@ a {
   font-weight: 400;
 }
 
-.tutor-project .remark {
+.remark {
   font-size: 18px;
   margin-bottom: 0;
 }
@@ -12691,6 +12701,110 @@ footer {
   bottom: 0;
   width: 100%;
   height: 2.5rem;
+}
+
+.publication-label[data-topic=ppml] {
+  --label-color: #17645d;
+}
+
+.publication-label[data-topic=zero-knowledge] {
+  --label-color: #654597;
+}
+
+.publication-label[data-topic=verifiable-ai] {
+  --label-color: #265b8e;
+}
+
+.publication-label[data-topic=blockchains] {
+  --label-color: #934521;
+}
+
+.publication-label[data-topic=secure-computation] {
+  --label-color: #8a395b;
+}
+
+.publication-label[data-topic=post-quantum-crypto] {
+  --label-color: #526623;
+}
+
+.publication-label[data-conference] {
+  --label-color: #38516e;
+}
+
+.publication-label[data-conference=EUROCRYPT] {
+  --label-color: #654597;
+}
+
+.publication-label[data-conference=AAAI] {
+  --label-color: #17645d;
+}
+
+.publication-label {
+  border: 1px solid var(--label-color);
+  background-color: var(--label-color);
+  color: #fff;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.badge.publication-label {
+  background-color: #f6f7f8;
+  background-color: color-mix(in srgb, var(--label-color) 10%, #fff);
+  border-color: #dee2e6;
+  border-color: color-mix(in srgb, var(--label-color) 22%, #fff);
+  color: var(--label-color);
+}
+
+.publication-filter-row {
+  display: grid;
+  grid-template-columns: 5.75rem minmax(0, 1fr);
+  align-items: baseline;
+  gap: 0.5rem;
+}
+
+.publication-filter-heading {
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+#publication-filters button.publication-label {
+  -webkit-appearance: none;
+  appearance: none;
+  min-height: 1.5rem;
+  padding: 0.125rem 0.5rem;
+  font-size: 0.75rem;
+  line-height: 1.25;
+}
+
+button.publication-label[aria-pressed=false] {
+  background-color: #fff;
+  color: var(--label-color);
+}
+
+button.publication-label:hover {
+  box-shadow: inset 0 0 0 1px currentColor;
+}
+
+button.publication-label:focus-visible {
+  outline: 2px solid var(--label-color);
+  outline-offset: 2px;
+}
+
+.publication-conference {
+  position: relative;
+}
+
+.publication-venues {
+  display: none;
+  position: absolute;
+  top: 100%;
+  inset-inline: -1px;
+  z-index: 1010;
+}
+
+.publication-conference:not([data-venues-dismissed]):is(:hover, :focus-within) .publication-venues {
+  display: block;
 }
 
 /*# sourceMappingURL=main.css.map */
